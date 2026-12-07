@@ -1,6 +1,6 @@
-# FastAPI Estudos
+# Backend-lab
 
-Repositório de estudos práticos de **FastAPI**, organizado em níveis progressivos: dos fundamentos de rotas e parâmetros até autenticação, segurança e testes automatizados.
+Repositório de estudos práticos de desenvolvimento backend e engenharia de software com **Python**, organizado por assunto.
 
 ![Python](https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-0.142-009688?logo=fastapi&logoColor=white)
@@ -9,23 +9,21 @@ Repositório de estudos práticos de **FastAPI**, organizado em níveis progress
 ![Pytest](https://img.shields.io/badge/Pytest-testes-0A9EDC?logo=pytest&logoColor=white)
 ![Status](https://img.shields.io/badge/exerc%C3%ADcios-em%20andamento-yellow)
 
-> **Projeto de estudo.** Este repositório documenta minha evolução prática em Python e FastAPI, com exercícios organizados em níveis progressivos e implementação própria.
-
 ## Sumário
 
 - [Estrutura do projeto](#estrutura-do-projeto)
 - [Tecnologias e ferramentas](#tecnologias-e-ferramentas)
-- [Metodologia](#metodologia)
 - [Como executar](#como-executar)
 - [Objetivo](#objetivo)
 
 ## Estrutura do projeto
 
-- **Nível 1 — Fundamentos**: rotas, parâmetros, métodos HTTP e validações básicas.
-- **Nível 2 — Pydantic e banco de dados**: validação e estruturação de dados com Pydantic, persistência com SQLite, SQLAlchemy e migrações.
-- **Nível 3 — Autenticação e segurança**: OAuth2, JWT e autenticação de usuários. (Em desenvolvimento)
-- **Nível 4 — Testes automatizados**: Pytest, `TestClient`, fixtures, isolamento de banco e testes de integração com FastAPI e SQLAlchemy. (Em desenvolvimento)
-- **Nível 5 — Em planejamento**
+| Pasta | Conteúdo |
+| --- | --- |
+| [exercicios/](exercicios/) | Índice das áreas de estudo |
+| [exercicios/fastapi/](exercicios/fastapi/) | Fundamentos, persistência, autenticação e testes de APIs |
+
+Novas áreas e projetos serão adicionados conforme os estudos avançarem.
 
 ## Tecnologias e ferramentas
 
@@ -39,21 +37,51 @@ Repositório de estudos práticos de **FastAPI**, organizado em níveis progress
 
 Novas tecnologias serão adicionadas conforme avançar nos estudos.
 
-## Metodologia
-
-- **Aprendizado progressivo**: cada nível parte dos conhecimentos anteriores.
-- **Prática orientada**: exercícios desenvolvidos para trabalhar conceitos específicos e superar dificuldades.
-- **Implementação própria**: código escrito e revisado durante o processo de aprendizagem, com apoio de documentação e ferramentas de IA.
-- **Evolução contínua**: refatoração e aprimoramento dos exercícios à medida que novos conceitos são aprendidos.
-
 ## Como executar
 
-Clone o repositório e acesse a pasta do projeto:
+### Com Docker
+
+Instale o Docker com o plugin Compose. O Git continua sendo usado para clonar; o Docker prepara o Python e as dependências para executar os exercícios.
 
 ```bash
-git clone https://github.com/MoisesMayyer/FastAPI-estudos
-cd FastAPI-estudos
+git clone https://github.com/MoisesMayyer/FastAPI-estudos.git backend-lab
+cd backend-lab
+docker compose up --build
 ```
+
+O endereço de clone acima corresponde ao remoto atual do repositório.
+
+Acesse a documentação em <http://localhost:8000/docs>. Por padrão, será iniciado o EX001.
+
+Para escolher outro exercício, crie um arquivo `.env` na raiz com a pasta e o módulo desejados. Por exemplo, para o EX012:
+
+```dotenv
+EXERCICIO_DIR=exercicios/fastapi/02_persistencia/CadastroProdutos
+APP_MODULE=main:app
+PORT=8000
+```
+
+Depois, execute `docker compose up --build` novamente. Para retornar ao EX001, remova essas variáveis do `.env`.
+
+O código em `exercicios/` é compartilhado com o container e a API reinicia ao editar os arquivos Python. Os arquivos JSON e bancos SQLite criados pelos exercícios também ficam nessa pasta e persistem ao parar o container. Se as dependências mudarem, reconstrua com `docker compose up --build`.
+
+Para executar os testes do EX022, a partir da raiz:
+
+```bash
+docker compose run --rm --workdir /app/exercicios/fastapi/04_testes/TestesProdutos api python -m pytest
+```
+
+Para parar os serviços:
+
+```bash
+docker compose down
+```
+
+Alguns exercícios precisam de variáveis de ambiente, como configurações de banco de dados ou autenticação. Quando necessário, crie um `.env` na pasta do exercício e consulte seu código e enunciado para identificar as configurações exigidas. O `.env` da raiz configura o Compose; ele não injeta automaticamente as configurações da aplicação. O Compose inicia apenas a API; bancos externos e seus drivers devem ser preparados conforme a necessidade do exercício. Programas de terminal e exercícios que possuem somente enunciado não são iniciados como APIs com essa configuração.
+
+### Sem Docker
+
+Abra um terminal na raiz do repositório `backend-lab`.
 
 Crie e ative um ambiente virtual:
 
@@ -68,13 +96,15 @@ No Windows, utilize:
 .venv\Scripts\activate
 ```
 
-Instale as dependências necessárias para o exercício escolhido e execute a aplicação. Por exemplo:
+Instale as dependências e execute um exercício de fundamentos:
 
 ```bash
-uvicorn exercicios.nivel_1.ex001:app --reload
+python -m pip install -r requirements.txt
+cd exercicios/fastapi/01_fundamentos
+python -m uvicorn ex001:app --reload
 ```
 
-O caminho do módulo deve corresponder à estrutura real dos arquivos do repositório.
+Consulte o [guia de exercícios](exercicios/README.md) para executar os demais exercícios, configurar variáveis de ambiente e rodar os testes.
 
 ## Objetivo
 

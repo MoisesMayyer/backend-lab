@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    working_dir: /app/${EXERCICIO_DIR:-exercicios/fastapi/01_fundamentos}
+    command:
+      - python
+      - -m
+      - uvicorn
+      - ${APP_MODULE:-ex001:app}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --reload
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+    volumes:
+      - ./exercicios:/app/exercicios:z

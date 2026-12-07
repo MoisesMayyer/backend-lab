@@ -1,8 +1,8 @@
-# Nível 1 — Fundamentos do FastAPI
+# Fundamentos do FastAPI
 
 Objetivo: aprender os fundamentos do FastAPI através de exercícios pequenos e progressivos, focando em **rotas, parâmetros e lógica Python**.
 
-> Neste nível, cada exercício deve ficar em um único arquivo `.py`.
+> Neste tema, cada exercício deve ficar em um único arquivo `.py`.
 > Não utilizar ainda Pydantic, APIRouter, banco de dados ou outras estruturas.
 
 ## Progressão
@@ -231,7 +231,7 @@ Exemplo de informações:
 
 ---
 
-## Objetivo ao terminar o nível
+## Objetivo ao terminar o tema
 
 Ao finalizar os 10 exercícios, você deve conseguir criar uma aplicação FastAPI simples sabendo:
 
@@ -244,4 +244,4 @@ Ao finalizar os 10 exercícios, você deve conseguir criar uma aplicação FastA
 * Retornar dados em JSON
 * Utilizar lógica Python dentro dos endpoints
 
-**Próximo nível:** aprofundar parâmetros, validação e começar a introduzir Pydantic.
+**Próximo tema:** aprofundar parâmetros, validação e começar a introduzir Pydantic.
