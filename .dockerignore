@@ -18,3 +18,13 @@ venv
 **/*.pem
 **/*.key
 **/*.log
+**/.mypy_cache
+**/.ruff_cache
+**/.coverage
+**/htmlcov
+**/*.db-journal
+**/*.db-wal
+**/*.db-shm
+**/*.sqlite-journal
+**/*.sqlite-wal
+**/*.sqlite-shm

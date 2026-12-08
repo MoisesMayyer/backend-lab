@@ -10,7 +10,7 @@ RUN python -m pip install --no-cache-dir -r requirements.txt
 
 COPY exercicios/ ./exercicios/
 
-WORKDIR /app/exercicios/fastapi/fundamentosApi
+WORKDIR /app/exercicios/fastapi/fundamentos_api
 
 EXPOSE 8000
 

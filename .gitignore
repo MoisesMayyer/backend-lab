@@ -38,6 +38,9 @@ virtualenv/
 *.db-journal
 *.db-wal
 *.db-shm
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
 
 # --- Testes e cobertura ---
 .pytest_cache/

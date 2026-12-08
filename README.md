@@ -24,6 +24,17 @@ Repositório de estudos práticos de desenvolvimento backend e engenharia de sof
 | [exercicios/python/](exercicios/python/) | Python intermediário e avançado: POO, recursos da linguagem, estruturas de dados e algoritmos |
 | [exercicios/fastapi/](exercicios/fastapi/) | Fundamentos, persistência, autenticação e testes de APIs |
 
+## Tecnologias e ferramentas
+
+- Python 3.14; `uv` para ambientes e dependências.
+- FastAPI, Uvicorn e Pydantic para APIs e validação.
+- SQLAlchemy e SQLite para persistência nos exemplos.
+- Passlib com Argon2, PyJWT e python-jose para autenticação.
+- pytest e HTTPX para testes.
+- Docker e Docker Compose para execução em container.
+
+As dependências são declaradas em `pyproject.toml`, com ferramentas de teste no grupo `dev`. O `requirements.txt` é uma exportação de compatibilidade para pip e Docker, não uma segunda fonte de configuração. SQLAlchemy-Utils foi removido porque não é utilizado pelos exercícios.
+
 ## Como executar
 
 ### Com Docker
@@ -31,31 +42,33 @@ Repositório de estudos práticos de desenvolvimento backend e engenharia de sof
 Instale o Docker com o plugin Compose. O Git continua sendo usado para clonar; o Docker prepara o Python e as dependências para executar os exercícios.
 
 ```bash
-git clone https://github.com/MoisesMayyer/FastAPI-estudos.git backend-lab
+git clone https://github.com/MoisesMayyer/backend-lab.git
 cd backend-lab
 docker compose up --build
 ```
 
-O endereço de clone acima corresponde ao remoto atual do repositório.
+O projeto era chamado `FastAPI-estudos`. Se você já possui um clone, confira o endereço no GitHub antes de atualizar o remoto com `git remote set-url origin <URL-do-repositorio>`.
 
 Acesse a documentação em <http://localhost:8000/docs>. Por padrão, será iniciado o EX001.
 
 Para escolher outro exercício, crie um arquivo `.env` na raiz com a pasta e o módulo desejados. Por exemplo, para o EX012:
 
 ```dotenv
-EXERCICIO_DIR=exercicios/fastapi/persistenciaDados/cadastroProdutos
+EXERCICIO_DIR=exercicios/fastapi/persistencia_dados/cadastro_produtos
 APP_MODULE=main:app
 PORT=8000
 ```
 
 Depois, execute `docker compose up --build` novamente. Para retornar ao EX001, remova essas variáveis do `.env`.
 
+O volume usa `:z` para permitir o compartilhamento em hosts Linux com SELinux. A porta é publicada apenas em `127.0.0.1`.
+
 O código em `exercicios/` é compartilhado com o container e a API reinicia ao editar os arquivos Python. Os arquivos JSON e bancos SQLite criados pelos exercícios também ficam nessa pasta e persistem ao parar o container. Se as dependências mudarem, reconstrua com `docker compose up --build`.
 
 Para executar os testes do EX022, a partir da raiz:
 
 ```bash
-docker compose run --rm --workdir /app/exercicios/fastapi/testesApi/testesProdutos api python -m pytest
+docker compose run --rm --workdir /app/exercicios/fastapi/testes_api/testes_produtos api python -m pytest
 ```
 
 Para parar os serviços:
@@ -68,28 +81,29 @@ Alguns exercícios precisam de variáveis de ambiente, como configurações de b
 
 ### Sem Docker
 
-Abra um terminal na raiz do repositório `backend-lab`.
-
-Crie e ative um ambiente virtual:
+Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e, na raiz do repositório, execute:
 
 ```bash
-python -m venv .venv
+uv sync --python 3.14
+cd exercicios/fastapi/fundamentos_api
+uv run python -m uvicorn ex001:app --reload
+```
+
+O `uv sync` cria o ambiente `.venv`, instala também o grupo `dev` e gera `uv.lock` quando há acesso ao índice de pacotes. A versão de Python está indicada em `.python-version`.
+
+O lockfile ainda não está incluído: sua geração e a instalação em Python 3.14 precisam ser validadas em um ambiente com acesso à rede. Após essa validação, versione `uv.lock` e use `uv sync --locked`. Até lá, o Docker utiliza a exportação `requirements.txt`; sua migração para `uv` fica pendente dessa validação.
+
+Alternativa com Python 3.14 e pip:
+
+```bash
+python3.14 -m venv .venv
 source .venv/bin/activate
-```
-
-No Windows, utilize:
-
-```bash
-.venv\Scripts\activate
-```
-
-Instale as dependências e execute um exercício de fundamentos:
-
-```bash
 python -m pip install -r requirements.txt
-cd exercicios/fastapi/fundamentosApi
+cd exercicios/fastapi/fundamentos_api
 python -m uvicorn ex001:app --reload
 ```
+
+No Windows, crie o ambiente com `py -3.14 -m venv .venv` e ative-o com `.venv\Scripts\activate` no CMD ou `.venv\Scripts\Activate.ps1` no PowerShell.
 
 Consulte o [guia de exercícios](exercicios/README.md) para executar os demais exercícios, configurar variáveis de ambiente e rodar os testes.
 
