@@ -87,7 +87,7 @@ cd exercicios/fastapi/persistencia_dados/introducao_sqlalchemy/sql_001
 uv run python main.py
 ```
 
-Esse exemplo cria `banco.db` no diretório atual. Com o ambiente pip ativado, substitua `uv run python` por `python` nos comandos deste guia.
+Esse exemplo cria `banco.db` no diretório atual. O `uv run` utiliza o ambiente do projeto mesmo quando executado a partir da pasta do exercício.
 
 ## Organização
 

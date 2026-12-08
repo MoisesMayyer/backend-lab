@@ -33,7 +33,7 @@ Repositório de estudos práticos de desenvolvimento backend e engenharia de sof
 - pytest e HTTPX para testes.
 - Docker e Docker Compose para execução em container.
 
-As dependências são declaradas em `pyproject.toml`, com ferramentas de teste no grupo `dev`. O `requirements.txt` é uma exportação de compatibilidade para pip e Docker, não uma segunda fonte de configuração. SQLAlchemy-Utils foi removido porque não é utilizado pelos exercícios.
+As dependências são declaradas em `pyproject.toml`, com ferramentas de teste no grupo `dev`. O `uv.lock` registra as versões resolvidas e é utilizado tanto no ambiente local quanto no Docker. O repositório contém exercícios independentes e não é instalado como um pacote Python.
 
 ## Como executar
 
@@ -63,7 +63,7 @@ Depois, execute `docker compose up --build` novamente. Para retornar ao EX001, r
 
 O volume usa `:z` para permitir o compartilhamento em hosts Linux com SELinux. A porta é publicada apenas em `127.0.0.1`.
 
-O código em `exercicios/` é compartilhado com o container e a API reinicia ao editar os arquivos Python. Os arquivos JSON e bancos SQLite criados pelos exercícios também ficam nessa pasta e persistem ao parar o container. Se as dependências mudarem, reconstrua com `docker compose up --build`.
+O código em `exercicios/` é compartilhado com o container e a API reinicia ao editar os arquivos Python. Os arquivos JSON e bancos SQLite criados pelos exercícios também ficam nessa pasta e persistem ao parar o container. Se as dependências mudarem, atualize `uv.lock` com `uv lock` e reconstrua com `docker compose up --build`. A imagem inclui o grupo `dev` para permitir executar os testes.
 
 Para executar os testes do EX022, a partir da raiz:
 
@@ -84,26 +84,25 @@ Alguns exercícios precisam de variáveis de ambiente, como configurações de b
 Instale o [uv](https://docs.astral.sh/uv/getting-started/installation/) e, na raiz do repositório, execute:
 
 ```bash
-uv sync --python 3.14
+uv python install 3.14
+uv sync --locked
 cd exercicios/fastapi/fundamentos_api
 uv run python -m uvicorn ex001:app --reload
 ```
 
-O `uv sync` cria o ambiente `.venv`, instala também o grupo `dev` e gera `uv.lock` quando há acesso ao índice de pacotes. A versão de Python está indicada em `.python-version`.
+O `uv sync --locked` cria o ambiente `.venv` e instala também o grupo `dev` usando as versões de `uv.lock`. A versão de Python está indicada em `.python-version`; `uv python install 3.14` instala o interpretador caso ele ainda não esteja disponível.
 
-O lockfile ainda não está incluído: sua geração e a instalação em Python 3.14 precisam ser validadas em um ambiente com acesso à rede. Após essa validação, versione `uv.lock` e use `uv sync --locked`. Até lá, o Docker utiliza a exportação `requirements.txt`; sua migração para `uv` fica pendente dessa validação.
+Os comandos são os mesmos no Windows. Não é necessário ativar o ambiente ao usar `uv run`.
 
-Alternativa com Python 3.14 e pip:
+Ao alterar as dependências, atualize o lockfile e sincronize o ambiente:
 
 ```bash
-python3.14 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-cd exercicios/fastapi/fundamentos_api
-python -m uvicorn ex001:app --reload
+uv lock
+uv sync --locked
+uv lock --check
 ```
 
-No Windows, crie o ambiente com `py -3.14 -m venv .venv` e ative-o com `.venv\Scripts\activate` no CMD ou `.venv\Scripts\Activate.ps1` no PowerShell.
+Inclua `pyproject.toml` e `uv.lock` no mesmo commit quando as dependências mudarem.
 
 Consulte o [guia de exercícios](exercicios/README.md) para executar os demais exercícios, configurar variáveis de ambiente e rodar os testes.
 
