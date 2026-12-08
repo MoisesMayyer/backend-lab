@@ -1,7 +1,7 @@
 services:
   api:
     build: .
-    working_dir: /app/${EXERCICIO_DIR:-exercicios/fastapi/01_fundamentos}
+    working_dir: /app/${EXERCICIO_DIR:-exercicios/fastapi/fundamentosApi}
     command:
       - python
       - -m

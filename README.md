@@ -21,21 +21,8 @@ Repositório de estudos práticos de desenvolvimento backend e engenharia de sof
 | Pasta | Conteúdo |
 | --- | --- |
 | [exercicios/](exercicios/) | Índice das áreas de estudo |
+| [exercicios/python/](exercicios/python/) | Python intermediário e avançado: POO, recursos da linguagem, estruturas de dados e algoritmos |
 | [exercicios/fastapi/](exercicios/fastapi/) | Fundamentos, persistência, autenticação e testes de APIs |
-
-Novas áreas e projetos serão adicionados conforme os estudos avançarem.
-
-## Tecnologias e ferramentas
-
-- Python
-- FastAPI
-- Pydantic
-- Pytest
-- SQLAlchemy
-- SQLite
-- Uvicorn
-
-Novas tecnologias serão adicionadas conforme avançar nos estudos.
 
 ## Como executar
 
@@ -56,7 +43,7 @@ Acesse a documentação em <http://localhost:8000/docs>. Por padrão, será inic
 Para escolher outro exercício, crie um arquivo `.env` na raiz com a pasta e o módulo desejados. Por exemplo, para o EX012:
 
 ```dotenv
-EXERCICIO_DIR=exercicios/fastapi/02_persistencia/CadastroProdutos
+EXERCICIO_DIR=exercicios/fastapi/persistenciaDados/cadastroProdutos
 APP_MODULE=main:app
 PORT=8000
 ```
@@ -68,7 +55,7 @@ O código em `exercicios/` é compartilhado com o container e a API reinicia ao 
 Para executar os testes do EX022, a partir da raiz:
 
 ```bash
-docker compose run --rm --workdir /app/exercicios/fastapi/04_testes/TestesProdutos api python -m pytest
+docker compose run --rm --workdir /app/exercicios/fastapi/testesApi/testesProdutos api python -m pytest
 ```
 
 Para parar os serviços:
@@ -100,7 +87,7 @@ Instale as dependências e execute um exercício de fundamentos:
 
 ```bash
 python -m pip install -r requirements.txt
-cd exercicios/fastapi/01_fundamentos
+cd exercicios/fastapi/fundamentosApi
 python -m uvicorn ex001:app --reload
 ```
 
@@ -108,6 +95,6 @@ Consulte o [guia de exercícios](exercicios/README.md) para executar os demais e
 
 ## Objetivo
 
-Consolidar meus conhecimentos em desenvolvimento backend com Python e FastAPI, evoluindo dos fundamentos de APIs REST para aplicações com persistência de dados, autenticação, segurança e deploy.
+Criei este repositório pra aprofundar meus estudos em Python, backend e engenharia de software, colocando em prática o que vou aprendendo sobre algoritmos, arquitetura, bancos de dados, testes e APIs.
 
-Este repositório documenta minha evolução prática como desenvolvedor backend.
+Aqui ficam meus estudos, experimentos e um pouco da minha evolução como dev.
